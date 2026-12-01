@@ -1,0 +1,11 @@
+CLAUDE.md
+TESTING.md
+steam_description.txt
+build/
+re/
+testlogs/
+graft/
+# copied into mod/ by build.sh
+mod/*.dll
+mod/LICENSE
+mod/settings.ini
