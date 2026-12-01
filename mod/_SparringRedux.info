@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ModData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <id>3848953368</id>
+  <mod>SparringRedux</mod>
+  <title>Sparring Redux</title>
+  <tags>
+    <string>Gameplay</string>
+  </tags>
+  <visibility>0</visibility>
+  <lastUpdate>2026-11-30T23:31:46.7773506-05:00</lastUpdate>
+</ModData>
