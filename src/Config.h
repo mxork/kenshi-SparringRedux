@@ -10,4 +10,4 @@
 #define SPAR_TRACE 0
 #endif
 
-#define SPAR_VERSION "0.1"
+#define SPAR_VERSION "0.2"

@@ -196,7 +196,8 @@ namespace
 
     int stumps(Character* c)
     {
-        MedicalSystem* medical = c->getMedical();
+        // limb states are the four of a humanoid; not asked of animals
+        MedicalSystem* medical = c->isAnimal() ? NULL : c->getMedical();
         int count = 0;
         for (int i = 0; medical && i < RobotLimbs::NULL_LIMB; ++i)
             if (lost(medical->getLimbState(static_cast<RobotLimbs::Limb>(i))))
@@ -210,13 +211,15 @@ namespace
     float worstPart(Character* c)
     {
         MedicalSystem* medical = c->getMedical();
+        bool animal = c->isAnimal() != NULL;
         float worst = 1;
         for (uint32_t i = 0; medical && i < medical->anatomy.size(); ++i)
         {
             MedicalSystem::HealthPartStatus* part = medical->anatomy[i];
             if (!part)
                 continue;
-            if ((part->whatAmI == MedicalSystem::HealthPartStatus::PART_ARM
+            if (!animal
+                && (part->whatAmI == MedicalSystem::HealthPartStatus::PART_ARM
                     || part->whatAmI == MedicalSystem::HealthPartStatus::PART_LEG)
                 && lost(medical->getLimbState(part->getRobotLimbEnum())))
                 continue;
@@ -367,6 +370,7 @@ namespace
         turretClues(c, member);
         sparlog::event(member.i("s", session).i("id", id).s("name", f.name)
             .b("ranged", f.ranged).b("turret", f.turret)
+            .b("animal", c->isAnimal() != NULL)
             .b("crossbow", hasCrossbow(c))
             .b("ammo", hasAmmo(c))
             .b("use_ranged", c->shouldUseRangedWeapons())
@@ -401,12 +405,21 @@ namespace
                             .i("id", members[j].id).i("target", members[j].opp));
                     enter(session, members[j].id);
                 }
-            // one of them may have something to say
-            if (isNew && !members.empty())
+            // one of the people among them may have something to say
+            if (isNew)
             {
-                int id = members[sparRandom(static_cast<int>(members.size()))].id;
-                if (Character* c = resolve(id))
-                    speak(c, session, id, SAY_START);
+                std::vector<int> people;
+                for (size_t j = 0; j < members.size(); ++j)
+                {
+                    Character* c = resolve(members[j].id);
+                    if (c && !c->isAnimal())
+                        people.push_back(members[j].id);
+                }
+                if (!people.empty())
+                {
+                    int id = people[sparRandom(static_cast<int>(people.size()))];
+                    speak(resolve(id), session, id, SAY_START);
+                }
             }
         }
     }
@@ -1164,7 +1177,7 @@ namespace game
 
     bool eligible(Character* c)
     {
-        return c && c->isPlayerCharacter() && !c->isAnimal() && !c->isDestroyed()
+        return c && c->isPlayerCharacter() && !c->isDestroyed()
             && !c->isDead() && !c->isUnconcious() && !c->isBeingCarried()
             && !passive(c) && !atLimit(worstPart(c));
     }
@@ -1172,8 +1185,7 @@ namespace game
     // could be asked to spar, whether or not they can at the moment
     bool candidate(Character* c)
     {
-        return c && c->isPlayerCharacter() && !c->isAnimal() && !c->isDestroyed()
-            && !c->isDead();
+        return c && c->isPlayerCharacter() && !c->isDestroyed() && !c->isDead();
     }
 
     // The buttons show even if some cannot take part, so say in the log who was

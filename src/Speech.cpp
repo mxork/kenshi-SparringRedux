@@ -82,7 +82,7 @@ int sparRandom(int n)
 void speak(Character* c, int session, int id, Occasion occasion)
 {
     const Lines& lines = LINES[occasion];
-    if (!g_settings.speech || sparRandom(100) >= lines.percent)
+    if (!g_settings.speech || c->isAnimal() || sparRandom(100) >= lines.percent)
         return;
     const Ref& ref = lines.ref[sparRandom(lines.count)];
     std::string line = textOf(ref);

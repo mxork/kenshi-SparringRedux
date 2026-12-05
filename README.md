@@ -4,7 +4,7 @@ A Kenshi plugin for [RE_Kenshi](https://github.com/BFrizzleFoShizzle/RE_Kenshi)
 that lets your characters spar with each other.
 
 It's a drop-in replacement for [Sparring 切磋](https://steamcommunity.com/sharedfiles/filedetails/?id=3776308916),
-but with new features, like group spars and ranged combat (including turrets!).
+but with new features, like group spars and ranged combat (including turrets! and animals!).
 The idea and the original design are its author's and this mod is not affiliated with them.
 I couldn't find a link to the source for the original, so this is a from-scratch reimplementation.
 Big thanks to the original author [Lingyang crow](https://steamcommunity.com/profiles/76561199020076698).
@@ -12,6 +12,8 @@ Big thanks to the original author [Lingyang crow](https://steamcommunity.com/pro
 I am a programmer and I've written mods the old-fashioned way, but this was mostly written with Claude.
 I still test and vet the design manually, so feel free to blast any decisions I made knowing there's
 an (in)competent human to blame.
+
+**[Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3848953368)**
 
 ## Requirements
 
